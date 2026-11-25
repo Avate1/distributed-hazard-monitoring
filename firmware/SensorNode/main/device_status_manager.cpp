@@ -24,12 +24,17 @@ namespace DeviceStatusManager{
 
 
     int current_state = 0;
+    bool is_rebooting = false;
 
 
 
 
 
     void set_status(int status){
+
+        // a pending reboot owns the sequence manager, ignore every
+        // other request otherwise the reboot steps would be flushed
+        if (is_rebooting) return;
 
         if (status == current_state) return;
 

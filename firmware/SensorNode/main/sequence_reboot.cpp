@@ -6,6 +6,7 @@
 #include "sequence_manager.h"
 #include "tick_system/transition_ease_in_out.h"
 #include "led_controller.h"
+#include "device_status_manager.h"
 #include "constants.h"
 #include "config.h"
 
@@ -55,6 +56,9 @@ namespace SequenceReeboot{
 
 
     void init(){
+
+        // lock the device status so nothing can replace this sequence
+        DeviceStatusManager::is_rebooting = true;
 
         SequenceManager::flush_steps(); // flush the steps before adding the new ones
 
