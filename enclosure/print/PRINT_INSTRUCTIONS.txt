@@ -1,0 +1,55 @@
+DHM sensor-node enclosure - printing at EARS (Surrey Electronics & Amateur Radio Society makerspace)
+EEE3035 Group 10 (Distributed Hazard Monitoring)
+
+PRINTERS (from the EARS induction video "3D PRINTER TRAINING 206-7")
+  3 x Creality K1 (enclosed, bed 220 x 220 mm) - all three parts fit
+  Slicer: Creality Print on the CAD PCs (access is granted after the induction)
+  Nozzle: 0.6 mm on every EARS printer - choose the 0.6 mm K1 profile, remove 0.4 mm
+  EARS profiles are pre-tuned: "you shouldn't need to change any settings"
+
+FILES (STL, mm, already oriented flat-side-down - import as-is, do not rotate)
+  REV 6 (05/12/2026) - from the test-printed lid: box 60.0 mm tall, lid underside 29.48 mm above the PCB
+  1_Base_print.stl                    106.6 x 106.6 x 57.6 mm   x1   ~94 g, the longest print
+  2_Lid_print_FLIPPED.stl             106.6 x 106.6 x 31.9 mm   x1   ~39 g
+  4_Sliding_Bolt_print_GRIP_DOWN.stl   16.0 x   9.0 x 11.6 mm   x2   ~0.8 g each (one per lock)
+  No plungers: the N and D buttons are flexible tabs in the lid with posts that reach the switches.
+  Get them onto the CAD PC via OneDrive (this folder) or a USB stick.
+
+ONLY THINGS WORTH CHECKING IN CREALITY PRINT BEFORE SLICING
+  [ ] Supports: OFF (none are needed - vents are vertex-up hexagons, overhangs <= 45 deg)
+  [ ] Wall loops: 4 if the profile allows it (2.4 mm wall / 0.6 mm line = 4); ask EARS first
+      if their rule is "don't change settings" - default walls will still work
+  [ ] Preview the layer view: the honeycomb holes should show as open hexagons, not filled
+  [ ] Material: whatever EARS has loaded (PLA is fine for the prototype; PETG preferred if offered)
+
+PRINTING PROCEDURE (as shown in the induction)
+  1. Load filament: keep tension on it, clip the end at an angle, feed through the Bowden tube,
+     unlock the head latch, feed until it stops, then Settings > Extrude and Retract > Extrude.
+  2. Wipe the bed with a little IPA.
+  3. Creality Print: Prepare > add the STL > Slice plate > Send.
+  4. IMPORTANT: put the first part of your university email (two letters + numbers) in the
+     job name field, then Start print.
+  5. When done: lift the flexible bed out, bend it to release the part, put the bed back,
+     close the door.
+  6. Retract and unload the filament (keep tension, clip the end so it doesn't tangle), put
+     the spool back, and wipe the bed with IPA again.
+  7. If a printer breaks: put an Out of Order sign on it and post in the Maker Space Discord.
+     Do not try to fix it yourself.
+
+AFTER PRINTING (our hardware)
+  4 x M2.5 heat-set inserts (OD 3.5-4.0 mm, L 4 mm) into the tops of the 24 mm corner pillars
+      (soldering iron, ~220 C)
+  4 x M2.5 x 35 mm screws through the 29.5 mm lid posts and the PCB into the inserts (optional with the bolt locks)
+      (head sits in the counterbore: 0.8 lid + 29.48 post + 1.6 PCB = 31.9 mm, so ~3 mm in the insert)
+  Assembly: lower the PCB (bottom modules first) onto the pillars, then lower the lid on and lock the bolts.
+  The lid posts clamp the PCB. Test the buttons: press the engraved N and D - each tab should click its switch.
+  If a tab doesn't click, the post is short: stick a 0.5 mm dot of tape / hot glue on the post tip.
+  If a button is pressed all the time, the post is long: sand the post tip down slightly.
+
+SLIDING BOLT LOCKS (2, front and back walls, just under the lid)
+  Fit once: push each bolt, tongue first, through its wall slot from OUTSIDE. The small bump on the
+  tongue needs a firm push to get through; after that the bolt is captive in the wall.
+  LOCK:   lid on, push both grips flat against the wall - the tongue slides 4.7 mm into the lid's socket.
+  UNLOCK: pull both grips out ~5 mm until the bump stops them, then lift the lid straight up.
+  With the bolts locked the 4 screws are OPTIONAL - use them for a permanent install or transport.
+  If a bolt is too stiff: lightly sand the bump or the tongue sides. If too loose: a dab of tape on the tongue.
